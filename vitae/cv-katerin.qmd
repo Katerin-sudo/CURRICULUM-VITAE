@@ -1,0 +1,216 @@
+---
+name: Katerin
+surname: Chasquibol Mas
+position: "Estudiante de Ingeniería Agrónoma | Diseño experimental y análisis de datos"
+address: "Chachapoyas, Amazonas, Perú"
+email: "kchasquibolmas@gmail.com"
+phone: "+51 904316998"
+github: Katerin-sudo
+linkedin: katerin-chasquibol-a2969b452
+profilepic: "info/foto.jpg"
+headcolor: "8C1E1E"
+header-align: C
+show_footer: true
+page_total: true
+date: "Nov 2026"
+date-format: "MMM YYYY"
+format: awesomecv-pdf
+keep-tex: true
+editor_options:
+  chunk_output_type: console
+execute:
+  eval: true
+  warning: false
+  echo: false
+  message: false
+header-includes:
+  - '\usepackage{setspace}'
+  - '\setstretch{1.0}'
+  - '\usepackage[dvipsnames]{xcolor}'
+  - '\hyphenpenalty=10000'
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(googlesheets4)
+library(dplyr)
+library(tibble)
+library(vitae)
+
+params <- list(info = FALSE, docs = TRUE, lg = "sp")
+
+gs <- "https://docs.google.com/spreadsheets/d/1o3UXktAP8SRnlGmdAgUZZ8oYbRLP4F1_mxTuDb_MD8s/edit?gid=1497315322#gid=1497315322"
+
+leer_hoja <- function(hoja, rango, tipos) {
+  tryCatch({
+    googlesheets4::gs4_deauth()
+    googlesheets4::range_read(gs, sheet = hoja, range = rango, col_types = tipos)
+  }, error = function(e) {
+    googlesheets4::gs4_auth()
+    googlesheets4::range_read(gs, sheet = hoja, range = rango, col_types = tipos)
+  })
+}
+
+cv <- leer_hoja("cv-sp", "A1:M", "ccccccccccccc")
+cv <- dplyr::filter(cv, tolower(trimws(CHECK)) == "x")
+
+# --- Formato de fechas ------------------------------------------------------
+fecha <- function(x) {
+  x <- as.character(x)
+  d <- suppressWarnings(as.Date(x, format = "%Y-%m-%d"))
+  for (fmt in c("%m/%d/%Y", "%d/%m/%Y")) {
+    faltan <- is.na(d) & !is.na(x)
+    d[faltan] <- suppressWarnings(as.Date(x[faltan], format = fmt))
+  }
+  serial <- suppressWarnings(as.numeric(x))
+  idx <- is.na(d) & !is.na(serial) & serial > 10000 & serial < 100000
+  d[idx] <- as.Date(serial[idx], origin = "1899-12-30")
+  meses <- c("ene.", "feb.", "mar.", "abr.", "may.", "jun.",
+             "jul.", "ago.", "sep.", "oct.", "nov.", "dic.")
+  ifelse(is.na(d), "", paste(meses[as.integer(format(d, "%m"))], format(d, "%Y")))
+}
+
+inicio <- fecha(cv$START)
+fin    <- fecha(cv$END)
+cv$DATES <- ifelse(
+  inicio == "", fin,
+  ifelse(fin == "",
+         ifelse(cv$CATEGORY == "education", paste0(inicio, " - Actualidad"), inicio),
+         ifelse(inicio == fin, inicio, paste(inicio, fin, sep = " - ")))
+)
+
+for (nm in c("POSITION", "INSTITUTION", "LOCATION", "INFORMATION", "DESCRIPTION", "DATES")) {
+  cv[[nm]][is.na(cv[[nm]])] <- ""
+}
+
+# --- Hojas auxiliares -------------------------------------------------------
+datos_info <- leer_hoja("info", "A1:C", "ccc")
+datos_info <- dplyr::filter(datos_info, lg %in% c("bt", params$lg))
+info <- as.list(tibble::deframe(dplyr::select(datos_info, INFORMATION, DESCRIPTION)))
+
+skills <- leer_hoja("skills", "A1:B", "cc")
+skills <- dplyr::filter(skills, !is.na(SKILL), !is.na(DESCRIPTION))
+
+# --- Subconjuntos por categoría ---------------------------------------------
+education      <- dplyr::filter(cv, CATEGORY == "education")
+projects       <- dplyr::filter(cv, CATEGORY == "project")
+certifications <- dplyr::filter(cv, CATEGORY == "certification")
+asistente      <- dplyr::filter(cv, CATEGORY == "course")
+```
+
+# Perfil profesional
+
+`r info$PROFILE_CV`
+
+## Intereses de investigación
+
+`r gsub("\\s*\\|\\s*", ", ", info$INTEREST)`
+
+# Grados académicos
+
+::: {.entries style="detailed"}
+```{r}
+education |>
+  vitae::detailed_entries(with = POSITION, what = INSTITUTION,
+                          where = LOCATION, when = DATES, why = INFORMATION)
+```
+:::
+
+# Proyectos académicos y trabajo de campo
+
+::: {.entries style="detailed"}
+```{r}
+projects |>
+  vitae::detailed_entries(with = INFORMATION, what = INSTITUTION,
+                          where = LOCATION, when = DATES, why = DESCRIPTION)
+```
+:::
+
+# Ajuste al puesto: Practicante en Análisis de Datos y Diseño de Experimentos Agrícolas
+
+- **Libros de campo y formularios digitales:** elaboré el libro de campo digital y las etiquetas experimentales con Tarpuy en RStudio para un ensayo factorial 2×4 en DBCA con maíz (3 bloques, 24 unidades experimentales).
+- **Medición y registro de variables agronómicas:** registré germinación, altura de planta y número de hojas en lenteja; medí largo y ancho de estomas con Fiji/ImageJ.
+- **Organización de datos:** manejo de Google Sheets para ordenar y registrar datos de ensayos.
+- **Reportes reproducibles:** este CV está elaborado en Quarto y R, con el código disponible en GitHub.
+
+# Certificaciones
+
+::: {.entries style="detailed"}
+```{r}
+certifications |>
+  vitae::detailed_entries(with = INFORMATION, what = INSTITUTION,
+                          where = LOCATION, when = DATES)
+```
+:::
+
+# Habilidades
+
+```{r}
+#| results: asis
+tex <- function(x) {
+  x <- gsub("([&%$#_])", "\\\\\\1", x)
+  gsub("\\s*\\|\\s*", ", ", x)
+}
+cat("\n```{=latex}\n\\begin{cvskills}\n")
+cat(paste0("\\cvskill{", tex(skills$SKILL), "}{", tex(skills$DESCRIPTION), "}",
+           collapse = "\n"))
+cat("\n\\end{cvskills}\n```\n\n")
+```
+
+# Participación en eventos científicos y académicos
+
+::: {.entries style="detailed"}
+```{r}
+asistente |>
+  vitae::detailed_entries(with = INSTITUTION, what = INFORMATION,
+                          where = LOCATION, when = DATES)
+```
+:::
+
+# Repositorio y enlaces
+- **Perfil de GitHub:** <https://github.com/Katerin-sudo>
+- **Repositorio CV (GitHub):** <https://github.com/Katerin-sudo/CURRICULUM-VITAE>
+- **LinkedIn:** <https://www.linkedin.com/in/katerin-chasquibol-a2969b452>
+
+- **Libro de campo experimental en maíz:** <https://docs.google.com/spreadsheets/d/104B1if2GN6iAOqskEqjVLyXRRT3Km2DuvTk6Bh-j8oQ/edit?gid=811707745#gid=811707745>
+
+```{r}
+#| label: anexos
+#| results: asis
+#| eval: true
+
+# Anexos: certificados en PDF (solo si params$docs = TRUE)
+rutas <- character()
+if (isTRUE(params$docs)) {
+  archivos <- c(certifications$FILE, asistente$FILE)
+  archivos <- unique(trimws(archivos[!is.na(archivos)]))
+  archivos <- archivos[nzchar(archivos)]
+  archivos <- ifelse(grepl("[.]pdf$", archivos, ignore.case = TRUE),
+                     archivos, paste0(archivos, ".pdf"))
+  rutas <- file.path("docs", basename(archivos))
+}
+if (isTRUE(params$info)) rutas <- c(rutas, "info/dni.pdf")
+
+faltantes <- rutas[!file.exists(rutas)]
+if (length(faltantes)) warning("No se encontraron: ", paste(faltantes, collapse = ", "))
+rutas <- rutas[file.exists(rutas)]
+
+if (length(rutas)) {
+  cat("\n```{=latex}\n")
+  cat("\\newcount\\cvannexpage\n\\newcount\\cvannextotal\n")
+  for (ruta in rutas) {
+    cat("\\begingroup\n",
+        "\\cvannexpage=1\n",
+        "\\cvannextotal=\\XeTeXpdfpagecount \"", ruta, "\"\\relax\n",
+        "\\loop\n",
+        "\\clearpage\\thispagestyle{fancy}\n",
+        "\\noindent\\makebox[\\textwidth][c]{\\includegraphics[page=\\the\\cvannexpage,width=\\textwidth,height=.86\\textheight,keepaspectratio]{", ruta, "}}\\par\n",
+        "\\advance\\cvannexpage by 1\n",
+        "\\ifnum\\cvannexpage<\\numexpr\\cvannextotal+1\\relax\n",
+        "\\repeat\n\\endgroup\n", sep = "")
+  }
+  cat("```\n\n")
+}
+```

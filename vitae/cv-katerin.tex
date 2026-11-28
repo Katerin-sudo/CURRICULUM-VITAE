@@ -1,0 +1,497 @@
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+% Awesome CV LaTeX Template for CV/Resume
+%
+% This template has been downloaded from:
+% https://github.com/posquit0/Awesome-CV
+%
+% Author:
+% Claud D. Park <posquit0.bj@gmail.com>
+% http://www.posquit0.com
+%
+%
+% Adapted to be a Quarto template by Mitchell O'Hara-Wild
+%
+% Template license:
+% CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+%
+% Everything a CV and a cover letter have in common: class options, colours,
+% the personal information that fills the header, and Pandoc's own preamble.
+% Shared by awesome-cv.tex and awesome-cv-letter.tex, which differ only in what
+% they do between \begin{document} and \end{document}.
+%-------------------------------------------------------------------------------
+% CONFIGURATIONS
+%-------------------------------------------------------------------------------
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+% A4 paper size by default, use 'letterpaper' for US letter
+\documentclass[
+  11pt,
+  a4paper,
+]{awesome-cv}
+% Configure page margins with geometry. The class has already loaded the
+% package, so these are set with \geometry rather than as package options.
+\geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.8cm, footskip=.5cm}
+
+% Color for highlights
+% Awesome Colors: awesome-emerald, awesome-skyblue, awesome-red, awesome-pink, awesome-orange
+%                 awesome-nephritis, awesome-concrete, awesome-darknight
+\definecolor{awesome}{HTML}{8C1E1E}
+
+% Colors for text
+% Uncomment if you would like to specify your own color
+% \definecolor{darktext}{HTML}{414141}
+% \definecolor{text}{HTML}{333333}
+% \definecolor{graytext}{HTML}{5D5D5D}
+% \definecolor{lighttext}{HTML}{999999}
+
+% Set false if you don't want to highlight section with awesome color
+\setbool{acvSectionColorHighlight}{true}
+
+%-------------------------------------------------------------------------------
+%	PERSONAL INFORMATION
+%	Comment any of the lines below if they are not required
+%-------------------------------------------------------------------------------
+% Available options: circle|rectangle,edge/noedge,left/right
+\photo{info/foto.jpg}
+\name{Katerin}{Chasquibol Mas}
+
+\position{Estudiante de Ingeniería Agrónoma \textbar{} Diseño
+experimental y análisis de datos}
+\address{Chachapoyas, Amazonas, Perú}
+
+\mobile{+51 904316998}
+\email{kchasquibolmas@gmail.com}
+\github{Katerin-sudo}
+\linkedin{katerin-chasquibol-a2969b452}
+
+
+%-------------------------------------------------------------------------------
+%	PANDOC SUPPORT
+%-------------------------------------------------------------------------------
+% common.latex is required in every custom Quarto LaTeX template, and calls
+% pandoc.tex, which in turn brings in syntax highlighting, tables.tex,
+% graphics.tex, citations.tex, babel-lang.tex, tightlist.tex, biblio-config.tex
+% and header-includes. Do not hand-copy any of those: they are Pandoc's to
+% maintain, and a stale local copy silently drifts out of step with the reader.
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{setspace}
+\setstretch{1.0}
+\usepackage[dvipsnames]{xcolor}
+\hyphenpenalty=10000
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+% Typography. font-settings.latex honours mainfont/sansfont/monofont and their
+% *options and *fallback variants, so a user changes the CV's fonts the same way
+% they would in any other Quarto pdf. fonts.latex is NOT called: it would load
+% lmodern and unicode-math over the top of what the class has already set up.
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+
+% The class does not read \rmfamily directly -- every style command goes through
+% \bodyfont, \headerfont or \footerfont, which resolve to \sffamily -- so
+% \setmainfont above has no effect until those are pointed at it. Awesome-CV's
+% own defaults (Source Sans 3 for the body, Roboto for the header) stand
+% untouched when nothing is specified. The light faces fall back to the regular
+% weight, as an arbitrary mainfont is not guaranteed to have a {l} face.
+
+% Four further partials are deliberately not called here:
+%   fonts.latex  see above.
+%   before-title.tex, title.tex, before-body.tex, toc.tex  neither a CV nor a
+%     cover letter has a title block or contents page; \makecvheader plays that
+%     role, and the class's \section does not write \addcontentsline, so a toc
+%     would be empty.
+\begin{document}
+
+% The header and footer, identical for a CV and a cover letter. Called just
+% inside \begin{document} by both templates.
+%
+% Print the header with the personal information set in the preamble.
+% Give optional argument to change alignment(C: center, L: left, R: right)
+\makecvheader[C]
+
+% Print the footer with 3 arguments(<left>, <center>, <right>)
+% Leave any of these blank if they are not needed
+% 2019-02-14 Chris Umphlett - add flexibility to the document name in footer, rather than have it be static Curriculum Vitae
+\makecvfooter
+  {Nov 2026}
+    {Katerin Chasquibol Mas~~~·~~~Curriculum Vitae}
+  {\thepage~ of \pageref{LastPage}~}
+
+%-------------------------------------------------------------------------------
+%	CV/RESUME CONTENT
+%	Each section is imported separately, open each file in turn to modify content
+%------------------------------------------------------------------------------
+
+
+
+\cvsection{Perfil profesional}\label{perfil-profesional}
+
+Estudiante de VIII ciclo de Ingeniería Agrónoma de la Universidad
+Nacional Toribio Rodríguez de Mendoza de Amazonas (UNTRM), con promedio
+de 15.146 en el VII ciclo y una sólida base en diseño experimental y
+análisis de datos agronómicos. Cuento con experiencia académica en
+evaluación de cultivos: elaboré el libro de campo digital con Tarpuy en
+RStudio para un ensayo factorial 2×4 en DBCA con maíz, registré
+germinación, altura de planta y número de hojas en lenteja, y medí
+estomas con Fiji/ImageJ. Organizo y registro datos con orden y rigor en
+Excel y Google Sheets, y elaboro reportes reproducibles en Quarto. Soy
+una persona responsable, con disposición para aprender y disponibilidad
+para viajar a campo dentro de la región Amazonas. Busco incorporarme
+como practicante en análisis de datos y diseño de experimentos
+agrícolas, aportando compromiso, precisión y ganas de crecer junto al
+equipo técnico y los productores.
+
+\cvsubsection{Intereses de
+investigación}\label{intereses-de-investigación}
+
+Diseño experimental agrícola, Análisis de datos agronómicos,
+Investigación agrícola, Evaluación de cultivos
+
+\cvsection{Grados académicos}\label{grados-académicos}
+
+\begin{cventries}
+  \cventry
+    {Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas} % what
+    {Estudiante de VIII ciclo de Ingeniería Agrónoma} % with
+    {Perú} % where
+    {mar. 2023 - Actualidad} % when
+    {
+      \begin{cvitems} % why
+        \item {Ingreso en el semestre 2023-I. Promedio del VII ciclo: 15.146.}
+      \end{cvitems}
+    }
+
+  \cventry
+    {I.E. José Antonio Encinas Franco} % what
+    {Educación Secundaria} % with
+    {Perú} % where
+    {mar. 2017 - dic. 2021} % when
+    {}
+
+\end{cventries}
+
+\cvsection{Proyectos académicos y trabajo de
+campo}\label{proyectos-académicos-y-trabajo-de-campo}
+
+\begin{cventries}
+  \cventry
+    {UNTRM} % what
+    {Efecto de diferentes sustratos en el crecimiento de dos variedades de
+maíz (Zea mays L.)} % with
+    {Chachapoyas} % where
+    {nov. 2026} % when
+    {
+      \begin{cvitems} % why
+        \item {Elaboré el libro de campo digital y las etiquetas experimentales con
+Tarpuy en RStudio para un ensayo factorial 2×4 (2 variedades × 4 mezclas
+de sustrato) en diseño de bloques completos al azar (DBCA), con 3
+bloques y 24 unidades experimentales. Variables: emergencia, altura de
+planta, número de hojas y longitud de raíz. Ensayo en ejecución (nov.
+2026 -- feb. 2027).}
+      \end{cvitems}
+    }
+
+  \cventry
+    {UNTRM} % what
+    {Efecto de diferentes sustratos sobre la germinación y crecimiento
+inicial de lenteja (Lens culinaris Medik.)} % with
+    {} % where
+    {sep. 2026} % when
+    {
+      \begin{cvitems} % why
+        \item {Registré el porcentaje de germinación, la altura de planta y el número
+de hojas para comparar el crecimiento inicial en distintos sustratos.}
+      \end{cvitems}
+    }
+
+  \cventry
+    {UNTRM} % what
+    {Medición de estomas mediante Fiji/ImageJ} % with
+    {} % where
+    {} % when
+    {
+      \begin{cvitems} % why
+        \item {Medí el largo y ancho de estomas en imágenes microscópicas mediante
+Fiji/ImageJ, obteniendo datos morfométricos.}
+      \end{cvitems}
+    }
+
+\end{cventries}
+
+\cvsection{Ajuste al puesto: Practicante en Análisis de Datos y Diseño
+de Experimentos
+Agrícolas}\label{ajuste-al-puesto-practicante-en-análisis-de-datos-y-diseño-de-experimentos-agrícolas}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Libros de campo y formularios digitales:} elaboré el libro de
+  campo digital y las etiquetas experimentales con Tarpuy en RStudio
+  para un ensayo factorial 2×4 en DBCA con maíz (3 bloques, 24 unidades
+  experimentales).
+\item
+  \textbf{Medición y registro de variables agronómicas:} registré
+  germinación, altura de planta y número de hojas en lenteja; medí largo
+  y ancho de estomas con Fiji/ImageJ.
+\item
+  \textbf{Organización de datos:} manejo de Google Sheets para ordenar y
+  registrar datos de ensayos.
+\item
+  \textbf{Reportes reproducibles:} este CV está elaborado en Quarto y R,
+  con el código disponible en GitHub.
+\end{itemize}
+
+\cvsection{Certificaciones}\label{certificaciones}
+
+\begin{cventries}
+  \cventry
+    {UNTRM -- Centro de Entrenamiento en Tecnologías de la Información} % what
+    {Ofimática: Microsoft Excel 2021, Word 2021 y PowerPoint (78 horas
+pedagógicas). Notas: Excel 17, PowerPoint 17, Word 16} % with
+    {Chachapoyas, Amazonas} % where
+    {ene. 2026 - mar. 2026} % when
+    {}
+
+  \cventry
+    {UNTRM -- Centro de Idiomas} % what
+    {Inglés Nivel Básico, modalidad intensiva virtual (240 horas
+cronológicas). Nota: 16/20} % with
+    {Chachapoyas, Amazonas} % where
+    {ene. 2026 - jul. 2026} % when
+    {}
+
+  \cventry
+    {NASA -- Applied Remote Sensing Training (ARSET)} % what
+    {Fundamentos de la Teledetección} % with
+    {} % where
+    {abr. 2026} % when
+    {}
+
+\end{cventries}
+
+\cvsection{Habilidades}\label{habilidades}
+
+\begin{cvskills}
+\cvskill{Idioma}{Español (nativo), Inglés básico (certificado UNTRM, nota 16/20)}
+\cvskill{Evaluación agronómica}{Registro de germinación, altura de planta y número de hojas en ensayos académicos.}
+\cvskill{Diseño experimental}{Conocimiento de los diseños DCA (completamente al azar) y DBCA (bloques completos al azar); aplicación de un factorial 2×4 en DBCA en un ensayo con maíz; organización de tratamientos y unidades experimentales mediante libros de campo.}
+\cvskill{RStudio y Tarpuy}{Elaboración de libros de campo digitales y etiquetas experimentales.}
+\cvskill{Google Sheets}{Organización y registro de datos agrícolas en hojas de cálculo.}
+\cvskill{Fiji/ImageJ}{Medición del largo y ancho de estomas en imágenes microscópicas.}
+\cvskill{Ofimática}{Microsoft Excel, Word y PowerPoint 2021 (certificado UNTRM, 78 horas pedagógicas).}
+\end{cvskills}
+
+\cvsection{Participación en eventos científicos y
+académicos}\label{participación-en-eventos-científicos-y-académicos}
+
+\begin{cventries}
+  \cventry
+    {1st International Symposium of Plant Genome Editing: Innovations for
+Food Security and Climate Change Mitigation (32 horas lectivas)} % what
+    {UNTRM -- IIDAA} % with
+    {Chachapoyas, Amazonas} % where
+    {sep. 2026} % when
+    {}
+
+\end{cventries}
+
+\cvsection{Repositorio y enlaces}\label{repositorio-y-enlaces}
+
+\begin{itemize}
+\item
+  \textbf{Perfil de GitHub:} \url{https://github.com/Katerin-sudo}
+\item
+  \textbf{Repositorio CV (GitHub):}
+  \url{https://github.com/Katerin-sudo/CURRICULUM-VITAE}
+\item
+  \textbf{LinkedIn:}
+  \url{https://www.linkedin.com/in/katerin-chasquibol-a2969b452}
+\item
+  \textbf{Libro de campo experimental en maíz:}
+  \url{https://docs.google.com/spreadsheets/d/104B1if2GN6iAOqskEqjVLyXRRT3Km2DuvTk6Bh-j8oQ/edit?gid=811707745\#gid=811707745}
+\end{itemize}
+
+\newcount\cvannexpage
+\newcount\cvannextotal
+\begingroup
+\cvannexpage=1
+\cvannextotal=\XeTeXpdfpagecount "docs/certification_ofimatica.pdf"\relax
+\loop
+\clearpage\thispagestyle{fancy}
+\noindent\makebox[\textwidth][c]{\includegraphics[page=\the\cvannexpage,width=\textwidth,height=.86\textheight,keepaspectratio]{docs/certification_ofimatica.pdf}}\par
+\advance\cvannexpage by 1
+\ifnum\cvannexpage<\numexpr\cvannextotal+1\relax
+\repeat
+\endgroup
+\begingroup
+\cvannexpage=1
+\cvannextotal=\XeTeXpdfpagecount "docs/certification_ingles.pdf"\relax
+\loop
+\clearpage\thispagestyle{fancy}
+\noindent\makebox[\textwidth][c]{\includegraphics[page=\the\cvannexpage,width=\textwidth,height=.86\textheight,keepaspectratio]{docs/certification_ingles.pdf}}\par
+\advance\cvannexpage by 1
+\ifnum\cvannexpage<\numexpr\cvannextotal+1\relax
+\repeat
+\endgroup
+\begingroup
+\cvannexpage=1
+\cvannextotal=\XeTeXpdfpagecount "docs/certification_45060.pdf"\relax
+\loop
+\clearpage\thispagestyle{fancy}
+\noindent\makebox[\textwidth][c]{\includegraphics[page=\the\cvannexpage,width=\textwidth,height=.86\textheight,keepaspectratio]{docs/certification_45060.pdf}}\par
+\advance\cvannexpage by 1
+\ifnum\cvannexpage<\numexpr\cvannextotal+1\relax
+\repeat
+\endgroup
+\begingroup
+\cvannexpage=1
+\cvannextotal=\XeTeXpdfpagecount "docs/certification_44070.pdf"\relax
+\loop
+\clearpage\thispagestyle{fancy}
+\noindent\makebox[\textwidth][c]{\includegraphics[page=\the\cvannexpage,width=\textwidth,height=.86\textheight,keepaspectratio]{docs/certification_44070.pdf}}\par
+\advance\cvannexpage by 1
+\ifnum\cvannexpage<\numexpr\cvannextotal+1\relax
+\repeat
+\endgroup
+
+
+
+
+
+\label{LastPage}~
+\end{document}
